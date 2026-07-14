@@ -1,0 +1,3 @@
+.user-search-box .list-item{
+	margin-bottom: 8px;
+}

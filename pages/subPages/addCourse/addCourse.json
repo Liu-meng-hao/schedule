@@ -1,0 +1,6 @@
+{
+    "defaultTitle":"课程操作",
+    "usingComponents":{
+        "item-input":"/components/ItemInput/ItemInput"
+    }
+}

@@ -1,0 +1,38 @@
+.lecture-detail .page-title{
+    padding: 24px 0;
+    text-align: center;
+    font-weight: bold;
+    font-size: 30px;
+}
+
+.lecture-detail .title-text{
+    color:var(--color-blue);
+}
+
+.lecture-detail .section-title{
+    margin: 24px 0 8px 0;
+    padding-left:2px;
+    font-weight: bold;
+    font-size: var(--font-size-bigger);
+}
+
+.lecture-detail .lecture-detail-padding{
+    padding:24px 0;
+}
+
+.lecture-detail .tips{
+    font-size: var(--font-size-medium);
+    color:var(--color-text-level-3);
+    padding:8px 0 0 2px;
+}
+
+.lecture-detail .load-more{
+    display: flex;
+    flex-flow: column;
+    margin: 32rpx 200rpx;
+}
+.bottom{
+  height: 80px;
+  line-height: 80px;
+  text-align: center; 
+}

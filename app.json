@@ -1,0 +1,60 @@
+{
+  "pages": [
+    "pages/schedule/index",
+    "pages/profile/index",
+    "pages/course/index",
+    "pages/operate/index",
+    "pages/subPages/filterOperate/index",
+    "pages/subPages/lectureDetail/index",
+    "pages/subPages/userDetail/index",
+    "pages/subPages/addCourse/addCourse",
+    "pages/subPages/search/search",
+    "pages/subPages/inputFromOtherUserCourse/index",
+    "pages/subPages/adminPlatformPage/index",
+    "pages/subPages/userManager/index",
+    "pages/subPages/userAttendanceStatusPage/index",
+    "pages/subPages/deleteDepartmentPage/index","pages/subPages/departmentAttendanceStatusPage/index",
+    "pages/subPages/weeklyAttendanceSummaryPage/index","pages/subPages/addAdminPage/index","pages/subPages/adminUserManagementPage/index",
+    "pages/subPages/miniProgramDocumentPage/index",
+    "pages/subPages/restDayUsers/index",
+    "pages/subPages/slotsStatusUsers/index",
+    "pages/subPages/lectureDetailByTime/index",
+    "pages/subPages/courseDetail/index"
+  ],
+  "window": {
+    "defaultTitle": "课表小程序",
+    "pullRefresh": false,
+    "allowsBounceVertical": "NO"
+  },
+  "tabBar": {
+    "textColor": "#8A8A8A",
+    "selectedColor": "#2C2C2C",
+    "backgroundColor": "#FFFFFF",
+    "items": [
+      {
+        "pagePath": "pages/schedule/index",
+        "name": "课表",
+        "icon": "images/menu/icon_menu_schedule.png",
+        "activeIcon": "images/menu/icon_menu_schedule_active.png"
+      },
+      {
+        "pagePath": "pages/operate/index",
+        "name": "考勤",
+        "icon": "images/menu/icon_menu_operate.png",
+        "activeIcon": "images/menu/icon_menu_operate_active.png"
+      },
+      {
+        "pagePath": "pages/course/index",
+        "name": "课程",
+        "icon": "images/menu/icon_menu_course.png",
+        "activeIcon": "images/menu/icon_menu_course_active.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "name": "我",
+        "icon": "images/menu/icon_menu_profile.png",
+        "activeIcon": "images/menu/icon_menu_profile_active.png"
+      }
+    ]
+  }
+}

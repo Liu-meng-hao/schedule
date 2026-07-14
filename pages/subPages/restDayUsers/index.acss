@@ -1,0 +1,28 @@
+@import "/app.acss";
+
+.restday-users {
+  padding-top: 8px;
+}
+
+.search-row {
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+
+.restday-tag {
+  color: var(--color-blue);
+  font-size: var(--font-size-medium);
+}
+
+.empty {
+  background: #fff;
+  padding: 20px 16px;
+  border-radius: 8px;
+  text-align: center;
+  color: var(--color-text-level-2);
+  margin-top: 10px;
+}
+

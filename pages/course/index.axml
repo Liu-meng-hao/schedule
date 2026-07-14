@@ -1,0 +1,8 @@
+<view class="course page-section">
+    <view class="course-padding"></view>
+    <course-card a:for="{{course_list}}" a:for-index="idx" a:key="{{idx}}" data="{{item}}" onGetCourseId="getCourseIdEvent"></course-card>
+    <view a:if="{{isShowAddBtn}}" class="button-container">
+        <button class="add-button" size="default" type="primary" onTap="addCourseEvent">添加课程</button>
+    </view>
+</view>
+<am-footer a:if="{{course_list.length>0}}" type="end" content="{{bottomTip}}"></am-footer>

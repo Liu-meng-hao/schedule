@@ -1,0 +1,62 @@
+<view class="schedule-page">
+    <view style="height:5px"></view>
+    <view class="schedule-search" catchTap="onScheduleSearchTap">
+        <am-search-bar placeholder="搜索用户(用户名、部门、手机号)" showCancelButton="{{false}}" focus="{{false}}"></am-search-bar>
+    </view>
+
+    <!-- 三个 Tab：我的课表 | 无课情况 | 有课情况 -->
+    <view class="schedule-tabs">
+        <view class="tab-item {{scheduleTabIndex === 0 ? 'active' : ''}}" onTap="onScheduleTabTap" data-tab="0">我的课表</view>
+        <view class="tab-item {{scheduleTabIndex === 1 ? 'active' : ''}}" onTap="onScheduleTabTap" data-tab="1">无课情况</view>
+        <view class="tab-item {{scheduleTabIndex === 2 ? 'active' : ''}}" onTap="onScheduleTabTap" data-tab="2">有课情况</view>
+    </view>
+
+    <!-- 选择显示周数 -->
+    <view class="week-select page-section">
+        <my-picker title="选择显示周数" array="{{picker_array}}" value="{{weekPickerIndex}}" onGetIndex="getWeekPickerIndex"></my-picker>
+    </view>
+
+    <!-- 部门筛选（仅无课/有课时显示），替代原高级筛选 -->
+    <view class="dept-filter-row page-section" a:if="{{scheduleTabIndex === 1 || scheduleTabIndex === 2}}" onTap="openDeptSelectModal">
+        <text class="dept-filter-label">部门筛选</text>
+        <view class="dept-filter-value">
+            <text class="dept-filter-text">{{deptSelectedNames.length ? (deptSelectedNames.length > 3 ? deptSelectedNames.slice(0, 3).join('、') + '等' + deptSelectedNames.length + '个' : deptSelectedNames.join('、')) : '全部'}}</text>
+            <text class="iconfont icon-arrow-right">></text>
+        </view>
+    </view>
+
+    <!-- 主内容：我的课表 -->
+    <view class="page-section" a:if="{{scheduleTabIndex === 0}}">
+        <schedule-table lessonTimes="{{lessonTimes}}" nowWeek="{{whichWeek}}" month="{{month}}" days="{{days}}" mainValues="{{myScheduleTableData}}" mode="course" onGetClickedData="getScheduleCellClickData"/>
+    </view>
+
+    <!-- 主内容：无课情况 / 有课情况（人数+百分比网格，可点击查看名单） -->
+    <view class="page-section" a:if="{{scheduleTabIndex === 1}}">
+        <view a:if="{{availabilityGridLoading}}" class="availability-loading">加载中...</view>
+        <schedule-table a:else lessonTimes="{{lessonTimes}}" nowWeek="{{whichWeek}}" month="{{month}}" days="{{days}}" mainValues="{{noneLessonTableData}}" mode="stats" statsLabel="无课" onGetClickedData="onAvailabilityCellClick"/>
+    </view>
+    <view class="page-section" a:if="{{scheduleTabIndex === 2}}">
+        <view a:if="{{availabilityGridLoading}}" class="availability-loading">加载中...</view>
+        <schedule-table a:else lessonTimes="{{lessonTimes}}" nowWeek="{{whichWeek}}" month="{{month}}" days="{{days}}" mainValues="{{haveLessonTableData}}" mode="stats" statsLabel="有课" onGetClickedData="onAvailabilityCellClick"/>
+    </view>
+</view>
+
+<!-- 部门筛选弹框 -->
+<view class="dept-modal-mask" a:if="{{deptSelectOpen}}" onTap="closeDeptSelectModal" disable-scroll="{{true}}"></view>
+<view class="dept-modal-popup {{deptSelectOpen ? 'show' : ''}}" disable-scroll="{{false}}">
+    <view class="modal-header">
+        <text class="modal-title">选择部门</text>
+        <view class="modal-close" onTap="closeDeptSelectModal">确定</view>
+    </view>
+    <scroll-view scroll-y="{{true}}" class="modal-body">
+        <checkbox-group onChange="onDeptCheckboxChange">
+            <label class="dept-modal-item" a:for="{{deptItems}}" a:key="{{item.id}}">
+                <checkbox value="{{item.id}}" checked="{{deptSelectedIds.indexOf(item.id) !== -1}}"></checkbox>
+                <text class="dept-name">{{item.name}}</text>
+            </label>
+        </checkbox-group>
+        <view class="dept-modal-empty" a:if="{{deptItems.length === 0}}">
+            <text>暂无部门列表，仅管理员可筛选部门。当前显示全部人员。</text>
+        </view>
+    </scroll-view>
+</view>

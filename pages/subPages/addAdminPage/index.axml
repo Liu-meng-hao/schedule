@@ -1,0 +1,24 @@
+<view class="admin-manage-page">
+  <view class="tip">非管理员可添加，管理员可解绑</view>
+  <view class="search-row">
+    <input
+      class="search-input"
+      value="{{searchKeyword}}"
+      placeholder="用户名、部门、手机号"
+      onInput="onSearchInput"
+      confirm-type="search"
+      maxlength="20"
+    />
+    <button class="search-btn" type="primary" size="mini" onTap="onSearchTap">搜索</button>
+  </view>
+  <am-list a:if="{{userList.length > 0}}">
+    <list-item a:for="{{userList}}" a:key="{{item.id}}" thumb="{{item.avatar}}" disabled="{{true}}">
+      {{item.name}}
+      <view slot="extra" class="action-wrap">
+        <view a:if="{{!item.isAdmin}}" class="action-btn add-btn" data-index="{{index}}" onTap="onAddTap">添加</view>
+        <view a:if="{{item.isAdmin}}" class="action-btn unbind-btn" data-index="{{index}}" onTap="onUnbindTap">解绑</view>
+      </view>
+    </list-item>
+  </am-list>
+  <am-footer type="end" content="{{footerContent}}"></am-footer>
+</view>

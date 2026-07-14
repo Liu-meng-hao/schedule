@@ -1,0 +1,16 @@
+<search-box onGetSearchValue="onGetSearchValueEvent" onClearSearchBox="onClearSearchBoxEvent"></search-box>
+<scroll-view scroll-y="{{true}}"  style="height: 100vh;" onScrollToLower="lower" >
+<am-list>
+    <am-swipe-action a:for="{{userList}}" a:for-index="idx" a:key="{{item.userid}}" right="{{[{ type: 'other', text: '删除课程表' }, { type: 'delete', text: '删除用户' }]}}" onRightItemClick="onRightItemClickEvent" extra="{{userInfo:item}}">
+        <list-item
+            arrow="{{true}}"
+            thumb="{{item.u_avatar}}"
+            lowerSubtitle="{{item.u_institute+' '+item.u_class+' '+item.u_location}}"
+            onClick="onUserItemTap"
+            data-user="{{item}}"
+        >{{item.u_name}}</list-item>
+    </am-swipe-action>
+</am-list>
+<am-footer  type="end" content="{{footerContent}}"></am-footer>
+</scroll-view>
+

@@ -1,0 +1,8 @@
+{
+    "defaultTitle": "高级筛选",
+    "usingComponents": {
+        "my-filter": "/components/MyFilter/MyFilter",
+        "am-mask": "mini-ali-ui/es/mask/index",
+        "am-footer": "mini-ali-ui/es/footer/index"
+    }
+}

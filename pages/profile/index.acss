@@ -1,0 +1,35 @@
+.profile {
+    margin: 0 16px;
+}
+
+.profile .section-title {
+    padding: 16px 0 8px 2px;
+    font-weight: bold;
+    font-size: var(--font-size-bigger);
+}
+
+.profile .tips {
+    font-size: var(--font-size-medium);
+    color: var(--color-text-level-3);
+    padding-top: 8px;
+    padding-left: 2px;
+}
+.foot{
+  height: 66px;
+  line-height: 22px;
+  text-align: center;
+  padding: 10px 0 20px 0;
+  font-size: 13px;
+  font-size: var(--am-footer-content-fontSize, 13px);
+  color: #ccc;
+  color: var(--am-footer-content-color, #ccc)
+}
+.foot .foot-title{
+  margin-top: 6px;
+}
+.foot .one{
+  margin-top:0 
+}
+.foot .two{
+  margin-top:0 
+}

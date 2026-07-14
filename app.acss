@@ -1,0 +1,65 @@
+:root {
+    --color-text-level-1: #191F25;
+    --color-text-level-2:rgba(25,31,37,0.72);
+    --color-text-level-3:rgba(25,31,37,0.56);
+    --color-gary:#8A8A8A;
+    --color-lightGary:#BFBFBF;
+    --color-blue: #3296FA;
+    --color-red: #F25643;
+    --color-yellow: #FEE151;
+    --color-green: #15BC83;
+    --color-orange: #FF943E;
+    --color-inkBlue:#576A95;
+    --color-background: rgba(246, 246, 246, 1);
+    --color-border:rgba(25, 31, 37, 0.12);
+    --font-size-bigger:15px;
+    --font-size-regular: 14px;
+    --font-size-medium: 12px;
+    --font-size-small: 10px;
+    --padding-left-right:16px;
+}
+
+
+/* 全局页面属性 */
+page {
+  background-color: var(--color-background);
+  /* border: 1px solid rgba(25, 31, 37, 0.12); */
+  border-left: 1px solid var(--color-background);
+  border-right: 1px solid var(--color-background);
+
+  box-sizing: border-box;
+  font-family: -apple-system-font, Helvetica Neue, Helvetica, sans-serif;
+  font-size: var(--font-size-regular);
+  color:var(--color-text-regular);
+}
+
+
+/* page类属性 元素块左右两边适当留白 */
+.page-section {
+  padding: 0 8px;
+}
+
+/* flex容器 在屏幕上显示一块 */
+.container-section{
+  display: flex;
+  flex: 1
+}
+
+/* flex容器-middle 剧中 */
+.container-middle{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.bg-red {
+  background: var(--color-red);
+}
+
+.bg-green {
+  background: var(--color-green);
+}
+
+.bg-blue {
+  background: var(--color-blue);
+}

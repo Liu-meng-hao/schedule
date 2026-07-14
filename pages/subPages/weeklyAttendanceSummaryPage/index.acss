@@ -1,0 +1,305 @@
+@import "/app.acss";
+
+.weekly-summary-page {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: var(--color-background);
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+.week-selector-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    flex-shrink: 0;
+}
+
+.week-label {
+    font-size: 15px;
+    color: var(--color-text-level-1);
+    font-weight: 500;
+}
+
+.week-trigger {
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    background: #fff;
+    border: 1px solid var(--color-blue);
+    border-radius: 8px;
+    color: var(--color-blue);
+}
+
+.week-trigger-text {
+    font-size: 14px;
+    margin-right: 6px;
+}
+
+.week-trigger-arrow {
+    font-size: 18px;
+    color: var(--color-text-level-3);
+}
+
+.card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+
+.card-flex {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.card-header {
+    margin-bottom: 12px;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 8px;
+    flex-shrink: 0;
+}
+
+.card-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--color-text-level-1);
+}
+
+.list-wrap {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 200px);
+}
+
+.result-content-box {
+    background: #f9f9f9;
+    padding: 12px;
+    border-radius: 4px;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    word-break: break-all;
+    flex: 1;
+}
+
+.list-scroll {
+    flex: 1;
+    height: 100%;
+    min-height: 200px;
+    padding: 8px 0;
+    box-sizing: border-box;
+}
+
+.list-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.list-item:last-child {
+    border-bottom: none;
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 22px;
+    background: #f0f0f0;
+    flex-shrink: 0;
+}
+
+.info {
+    margin-left: 12px;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-text-level-1);
+    margin-bottom: 2px;
+}
+
+.count {
+    font-size: 12px;
+    color: var(--color-text-level-3);
+}
+
+.loading-text, .empty-state {
+    color: var(--color-text-level-3);
+    font-size: 13px;
+}
+
+.error-text {
+    color: var(--color-red);
+    font-size: 13px;
+}
+
+/* 周选择弹窗 */
+.week-popup-mask {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 100;
+}
+
+.week-popup {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    width: 80%;
+    max-width: 320px;
+    max-height: 70vh;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    z-index: 101;
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.week-popup.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.week-popup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.week-popup-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-text-level-1);
+}
+
+.week-popup-close {
+    font-size: 14px;
+    color: var(--color-blue);
+}
+
+.week-popup-body {
+    max-height: 60vh;
+    padding: 8px 0;
+}
+
+.week-popup-item {
+    padding: 14px 16px;
+    font-size: 15px;
+    color: var(--color-text-level-1);
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.week-popup-item.active {
+    background: #e6f7ff;
+    color: var(--color-blue);
+    font-weight: 500;
+}
+
+.week-popup-item:active {
+    background: #f5f5f5;
+}
+
+/* 部门选择弹窗（与考勤页一致） */
+.dept-modal-mask {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 200;
+}
+
+.dept-modal-popup {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    width: 88%;
+    max-width: 340px;
+    max-height: 70vh;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    z-index: 201;
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.dept-modal-popup.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.dept-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.dept-modal-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-text-level-1);
+}
+
+.dept-modal-close {
+    font-size: 14px;
+    color: var(--color-blue);
+}
+
+.dept-modal-body {
+    flex: 1;
+    overflow-y: scroll;
+    padding: 10px 16px 24px;
+}
+
+.dept-modal-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.dept-modal-item checkbox {
+    margin-right: 12px;
+    transform: scale(0.9);
+}
+
+.dept-name {
+    font-size: 15px;
+    color: var(--color-text-level-1);
+}
+
+.dept-modal-empty {
+    padding: 24px 0;
+    text-align: center;
+    font-size: 14px;
+    color: var(--color-text-level-3);
+}

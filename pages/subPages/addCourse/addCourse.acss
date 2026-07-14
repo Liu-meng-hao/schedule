@@ -1,0 +1,38 @@
+.add-course .title {
+    padding: 60px 0 8px 2px;
+    font-weight: bold;
+}
+
+.add-course .page-title {
+    text-align: center;
+    padding: 16px 0;
+    font-size: 24px
+}
+
+.add-course .week-picker-container {
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.add-course .btn-container {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: center;
+}
+
+.add-course .btn-container .btn {
+    width: 30vw;
+    height: 10vw;
+    line-height: 10vw;
+    border-radius: 5vw;
+    margin: 16px;
+    box-shadow: 0 0 10px var(--color-lightGary);
+}
+
+.add-course .remark-container {
+    font-size: var(--font-size-regular);
+}
+
+.add-course .block-padding {
+    padding: 24px 0 0 0;
+}

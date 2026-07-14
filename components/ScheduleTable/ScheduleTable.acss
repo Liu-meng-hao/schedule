@@ -1,0 +1,142 @@
+.schedule-table .table {
+    font-size: var(--font-size-medium);
+    border: var(--color-border) solid 1px;
+    box-sizing: border-box;
+    border-radius: 12rpx;
+    overflow: hidden;
+}
+
+.schedule-table text{
+    padding: 0 0;
+}
+
+.schedule-table .tr {
+    display: flex;
+    justify-content: stretch;
+    border-bottom: var(--color-border) solid 1px;
+}
+
+.schedule-table .tr:last-child {
+    border-bottom: none;
+}
+
+.schedule-table .td {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    height: 180rpx;
+    line-height: normal;
+    border-right: var(--color-border) solid 1px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rpx 6rpx;
+    box-sizing: border-box;
+}
+
+.schedule-table .td:last-child {
+    border-right: none;
+}
+
+.schedule-table .week-tr .td {
+    font-size: var(--font-size-regular);
+    font-weight: bold;
+    color: #FFFFFF;
+    height: 100rpx;
+    line-height: 100rpx;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.schedule-table .week-tr .td .cell {
+    height: 40rpx;
+    line-height: 40rpx;
+    text-align: center;
+}
+
+.schedule-table .tr .td {
+    line-height: normal;
+}
+
+.schedule-table .tr .td .top {
+    max-height: 72rpx;
+    min-height: 36rpx;
+    line-height: 36rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    word-break: break-all;
+}
+
+.schedule-table .tr .td .mid {
+    max-height: 36rpx;
+    min-height: 36rpx;
+    line-height: 36rpx;
+    font-weight: bold;
+    color: var(--color-blue);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: break-all;
+}
+
+.schedule-table .tr .td .bottom {
+    max-height: 72rpx;
+    min-height: 36rpx;
+    line-height: 36rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    word-break: break-all;
+}
+
+.schedule-table .tr .lesson-td .mid{
+    color:var(--color-text-level-1);
+    font-size: var(--font-size-bigger);
+}
+
+
+
+.schedule-table .lesson-td .top{
+    font-weight: normal;
+    font-size: var(--font-size-small);
+    color:var(--color-green);
+}
+
+.schedule-table .lesson-td .bottom{
+    font-weight: normal;
+    font-size: var(--font-size-small);
+    color:var(--color-red);
+
+}
+
+
+/* 辅助背景颜色 */
+.schedule-table .hava-class{
+    background:rgba(25,31,37,.12);
+}
+
+.schedule-table .week-tr .now-week{
+    background: rgba(50,150,250,0.80);
+}
+
+/* 无课/有课统计格：人数+百分比，可点击 */
+.schedule-table .td.stats-cell {
+    cursor: pointer;
+}
+.schedule-table .td.stats-cell .top {
+    font-weight: 600;
+    font-size: var(--font-size-medium);
+    color: var(--color-text-level-1);
+}
+.schedule-table .td.stats-cell .bottom {
+    font-size: var(--font-size-small);
+    color: var(--color-blue);
+}
+

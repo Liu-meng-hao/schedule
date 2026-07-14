@@ -1,0 +1,16 @@
+<view class="picture-box">
+    <view class="content">
+        <view class="pic-container">
+            <image class="pic" src="{{img_url}}" onError="图片加载错误" onLoad="imageLoadEvent" />
+        </view>
+        <view class="info">
+            <view>
+                <text class="name">{{name}}</text>
+                <text class="title" a:if="{{title}}">{{title}}</text>
+            </view>
+            <view>
+                <text class="update-time">上次数据同步时间:{{time}}</text>
+            </view>
+        </view>
+    </view>
+</view>

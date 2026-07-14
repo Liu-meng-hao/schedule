@@ -1,0 +1,41 @@
+<view class="add-course page-section">
+    <view class="title page-title">{{page_title}}</view>
+    <item-input title="课程名称" value="{{courseName}}" placeholder="课程名称(简短,最多9个汉字)" onInputEvent="onInput_courseName"/>
+    <item-input title="授课教师" value="{{teacher}}" placeholder="授课教师" maxlength="9" onInputEvent="onInput_teacher"/>
+    <item-input title="上课地点" value="{{location}}" placeholder="上课地点(简短,如:0#909、0#505)" onInputEvent="onInput_location"/>
+    <view class="title">从第几周到第几周、单双周</view>
+    <view class="week-picker-container">
+        <picker-view class="picker-view" value="{{weekValues}}" onChange="onChange_week">
+            <picker-view-column>
+                <view a:for="{{weeks}}" a:for-index="start_idx" a:key="{{start_idx}}">{{item}}</view>
+            </picker-view-column>
+            <picker-view-column>
+                <view a:for="{{weeks}}" a:for-index="end_idx" a:key="{{end_idx}}">{{item}}</view>
+            </picker-view-column>
+            <picker-view-column>
+                <view a:for="{{weekFrequency}}" a:for-index="idx" a:key="{{idx}}">{{item}}</view>
+            </picker-view-column>
+        </picker-view>
+    </view>
+    <view class="title">周几第几节课(一大节等于两小节)</view>
+    <view class="week-picker-container">
+        <picker-view class="picker-view" value="{{lectureValues}}" onChange="onChange_lec">
+            <picker-view-column>
+                <view a:for="{{which_week}}" a:for-index="fir_idx" a:key="{{fir_idx}}">{{item}}</view>
+            </picker-view-column>
+            <picker-view-column>
+                <view a:for="{{which_lec}}" a:for-index="sec_idx" a:key="{{sec_idx}}">{{item}}</view>
+            </picker-view-column>
+        </picker-view>
+    </view>
+    <view class="title">课程备注(可略)</view>
+    <view class="remark-container">
+        <textarea onInput="textareaInputEvent" auto-height maxlength="64" value="{{courseRemark}}" placeholder="输入备注信息..." />
+    </view>
+    <view class="block-padding" />
+    <view class="btn-container">
+        <button class="btn" size="default" type="primary" plain="true" onTap="resetCourseEvent">重置</button>
+        <button class="btn" size="default" type="primary" onTap="executeCourseEvent">{{executeButtonName}}</button>
+    </view>
+    <view class="block-padding"/>
+</view>

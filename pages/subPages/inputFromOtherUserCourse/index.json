@@ -1,0 +1,7 @@
+{
+  "defaultTitle": "导入他人课表",
+  "usingComponents": {
+    "user-search-box": "/components/UserSearchBox/UserSearchBox",
+    "am-footer": "mini-ali-ui/es/footer/index"
+  }
+}

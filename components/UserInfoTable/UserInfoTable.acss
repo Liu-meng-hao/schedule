@@ -1,0 +1,35 @@
+.user-info-table .table {
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: flex-start;
+    border: var(--color-border) solid 1px;
+    box-sizing: border-box;
+    border-radius: 12rpx;
+    overflow: hidden;
+}
+
+.user-info-table .table .row {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: flex-start;
+    border-bottom: var(--color-border) solid 1px;
+}
+
+.user-info-table .table .row:last-child{
+    border-bottom: none;
+}
+
+
+.user-info-table .table .row .key {
+    border-right: var(--color-border) solid 1px;
+    font-size: var(--font-size-medium);
+    padding:10rpx 24rpx;
+    background: var(--color-blue);
+    font-weight: bold;
+    color:#FFF;
+}
+
+.user-info-table .table .row .value {
+    font-size: var(--font-size-medium);
+    padding: 10rpx 0 10rpx 24rpx;
+}

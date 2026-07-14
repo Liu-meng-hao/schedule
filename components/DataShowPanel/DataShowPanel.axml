@@ -1,0 +1,12 @@
+<view class="data-show-panel">
+    <view class="container">
+        <view class="part" a:for={{names}} a:for-index="idx" a:key="{{idx}}">
+            <view class="top" data-index="{{idx}}" onTap="onClickedEvent">
+                {{values[idx]}}
+            </view>
+            <view class="down">
+                {{item}}
+            </view>
+        </view>
+    </view>
+</view>

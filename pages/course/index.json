@@ -1,0 +1,8 @@
+{
+  "defaultTitle": "我的课程",
+  "usingComponents": {
+    "course-card": "/components/CourseCard/CourseCard",
+    "am-calendar": "mini-ali-ui/es/calendar/index",
+    "am-footer": "mini-ali-ui/es/footer/index"
+  }
+}

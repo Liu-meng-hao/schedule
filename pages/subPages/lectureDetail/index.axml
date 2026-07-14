@@ -1,0 +1,54 @@
+<view class="lecture-detail page-section">
+<scroll-view scroll-y="{{true}}"  style="height: 100vh;" onScrollToLower="lower">
+    <view class="page-title">周 <text class="title-text">{{week_str[week]}}</text> 第 <text class="title-text">{{lecture}}</text> 节课</view>
+    <data-show-panel a:if="{{!isAdminUser}}" names="{{['无课','有课','无课请假']}}" values="{{topValues}}" onClicked="onPanelClickedEvent"></data-show-panel>
+    <data-show-panel a:else names="{{['无课','有课','无课请假','考勤']}}" values="{{topValues}}" onClicked="onPanelClickedEvent"></data-show-panel>
+
+    <view a:if="{{digitalIndex===0}}">
+        <view class="section-title">无课人员</view>
+        <view hidden="{{noneClassUserList.length<=0}}">
+            <user-table  userLists="{{noneClassUserList}}" onGetUserid="getUserId" onUpdate="doRequest"></user-table>
+            <view class="bottom">
+                <am-footer type="end" content="{{noneBottomTip}}"></am-footer>
+            </view>
+        </view>
+        
+        <!-- <view hidden="{{noneClassUserList.length<=0}}" class="load-more">
+            <button type="primary" size="mini" loading="{{isLoading}}" disabled="{{!noneClassHasMore}}" onTap="loadMore">加载更多</button>
+        </view> -->
+    </view>
+    <view a:if="{{digitalIndex===1}}">
+        <view class="section-title">有课人员</view>
+        <view hidden="{{haveClassUserList.length<=0}}">
+            <user-table userLists="{{haveClassUserList}}" onGetUserid="getUserId"></user-table>
+            <view class="bottom">
+                <am-footer type="end" content="{{haveBottomTip}}"></am-footer>
+            </view> 
+        </view>
+        
+        <!-- <view hidden="{{haveClassUserList.length<=0}}" class="load-more">
+            <button type="primary" size="mini" loading="{{isLoading}}" disabled="{{!havaClassHasMore}}" onTap="loadMore">加载更多</button>
+        </view> -->
+    </view>
+    <view a:if="{{digitalIndex===2}}"> 
+        <view class="section-title">无课请假人员</view>
+        <view hidden="{{leaveUserList.length<=0}}">
+            <user-table userLists="{{leaveUserList}}" onGetUserid="getUserId"></user-table>
+            <view class="bottom">
+                <am-footer type="end" content="{{leaveBottomTip}}"></am-footer>
+            </view>
+        </view>
+    </view>
+    <view a:if="{{digitalIndex===3}}">
+        <view class="section-title">迟到/缺勤人员</view>
+        <view hidden="{{absenceUserList.length<=0}}">
+            <user-table userLists="{{absenceUserList}}" onGetUserid="getAbsenceUserId"></user-table>
+            <view class="bottom">
+                <am-footer type="end" content="{{absenceBottomTip}}"></am-footer>
+            </view>
+        </view>
+    </view>
+    <am-footer a:if="{{digitalIndex<0}}" type="end" content="点击数字查看人员"></am-footer>
+    <view a:if="{{digitalIndex>-1}}" style="height:25px"></view>    
+    </scroll-view>
+</view>

@@ -1,0 +1,18 @@
+.course .course-padding {
+    padding-top: 1px;
+}
+
+.course .button-container{
+    display: flex;
+    flex-flow: row;
+    justify-content: center;
+}
+
+.course .add-button {
+    width: 30vw;
+    height: 10vw;
+    line-height: 10vw;
+    margin-top:16px;
+    border-radius: 5vw;
+    box-shadow: 0 0 10px var(--color-lightGary);
+}

@@ -1,0 +1,10 @@
+{
+    "defaultTitle": "添加删除管理员",
+    "usingComponents": {
+        "user-search-box": "/components/UserSearchBox/UserSearchBox",
+        "am-swipe-action": "mini-ali-ui/es/swipe-action/index",
+        "list-item": "mini-ali-ui/es/list/list-item/index",
+        "am-title": "mini-ali-ui/es/title/index",
+        "am-footer": "mini-ali-ui/es/footer/index"
+    }
+}

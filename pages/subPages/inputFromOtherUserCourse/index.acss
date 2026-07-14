@@ -1,0 +1,41 @@
+page {
+  background: #ffffff;
+}
+
+.input-from-other-user-course {
+  padding: 24px 16px;
+}
+
+.import-section {
+  margin-bottom: 32px;
+}
+
+.import-section .section-title {
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #333333;
+}
+
+.import-section button {
+  margin-bottom: 8px;
+}
+
+.file-name {
+  margin: 12px 0;
+  color: #666666;
+  font-size: 14px;
+  word-break: break-all;
+}
+
+.mobile-upload-tip {
+  padding: 24px 16px;
+  text-align: center;
+  background: #f5f5f5;
+  border-radius: 8px;
+}
+
+.mobile-upload-tip .tip-text {
+  color: #999999;
+  font-size: 14px;
+}

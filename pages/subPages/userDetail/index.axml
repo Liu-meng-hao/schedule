@@ -1,0 +1,22 @@
+<view class="user-detail page-section">
+<view style="height:5px"></view>
+    <view class="back-forward-button">
+        <back-forward-button-group a:if="{{baseInfoData}}" now="{{nowWeek}}"
+                                previousTitle="上一周" nowTitle="当前周" nextTitle="下一周" 
+                                min="{{minValue}}" max="{{maxValue}}" 
+                                onPreviousEvent="onPreviousEvent" onNowEvent="onNowEvent" onNextEvent="onNextEvent"/>
+    </view>
+    <view a:if="{{baseInfoData}}" class="section-title">
+        第{{week}}周课表
+    </view>
+    <schedule-table a:if="{{baseInfoData}}" lessonTimes="{{lessonTimes}}" month="{{month}}" days="{{days}}" mainValues="{{mainValues}}" />
+    <view class="user-detail-padding"/>
+    <view a:if="{{baseInfoData}}" class="section-title-16">
+        详细信息
+    </view>
+    <user-info-table a:if="{{baseInfoData}}" data="{{baseInfoData}}"/>
+    <view a:if="{{baseInfoData && isOtherUser}}" class="import-ta-section">
+        <button type="primary" onTap="onImportTaScheduleEvent">导入ta的课表</button>
+    </view>
+    <view style="height:27px"></view>
+</view>

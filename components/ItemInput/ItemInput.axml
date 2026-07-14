@@ -1,0 +1,18 @@
+<view class="item-input" >
+  <view class="content">
+    <view class="title">
+        {{title}}
+    </view>
+    <view class="input-container">
+      <input class="input" 
+          type="{{type}}" 
+          name="{{name}}" 
+          maxlength="{{maxlength}}" 
+          password="{{password}}" 
+          disabled="{{disabled}}"    
+          value="{{value}}" 
+          placeholder="{{placeholder}}" 
+          onInput="onInput"/>
+    </view>
+  </view>
+</view>

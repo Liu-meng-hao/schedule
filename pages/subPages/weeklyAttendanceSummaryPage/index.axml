@@ -1,0 +1,77 @@
+<view class="weekly-summary-page">
+    <view class="week-selector-row">
+        <text class="week-label">部门</text>
+        <view class="week-trigger" onTap="openDeptModal">
+            <text class="week-trigger-text">{{deptSelectedNames.length ? (deptSelectedNames.length > 2 ? deptSelectedNames.slice(0, 2).join('、') + '等' + deptSelectedNames.length + '个' : deptSelectedNames.join('、')) : '全部'}}</text>
+            <text class="week-trigger-arrow">›</text>
+        </view>
+    </view>
+    <view class="week-selector-row">
+        <text class="week-label">选择周</text>
+        <view class="week-trigger" onTap="openWeekPopup">
+            <text class="week-trigger-text">第{{selectedWeekNum || currentWeek}}周</text>
+            <text class="week-trigger-arrow">›</text>
+        </view>
+    </view>
+    <view class="card card-flex">
+        <view class="card-header">
+            <text class="card-title">按未到次数排序</text>
+        </view>
+        <view class="list-wrap">
+            <view class="result-content-box" a:if="{{loading}}">
+                <text class="loading-text">查询中...</text>
+            </view>
+            <scroll-view a:elif="{{list.length > 0}}" scroll-y="{{true}}" class="list-scroll">
+                <view class="list-item" a:for="{{list}}" a:key="{{item.user_id}}">
+                    <image class="avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+                    <view class="info">
+                        <text class="name">{{item.name}}</text>
+                        <text class="count">未到 {{item.late_count || 0}} 次</text>
+                    </view>
+                </view>
+            </scroll-view>
+            <view class="result-content-box" a:elif="{{error}}">
+                <text class="error-text">{{error}}</text>
+            </view>
+            <view class="result-content-box empty-state" a:else>
+                <text>暂无周考勤数据</text>
+            </view>
+        </view>
+    </view>
+</view>
+
+<!-- 部门选择弹窗（与考勤页一致） -->
+<view class="dept-modal-mask" a:if="{{deptSelectOpen}}" onTap="closeDeptModal" disable-scroll="{{true}}"></view>
+<view class="dept-modal-popup {{deptSelectOpen ? 'show' : ''}}" a:if="{{deptSelectOpen}}" disable-scroll="{{false}}">
+    <view class="dept-modal-header">
+        <text class="dept-modal-title">选择部门</text>
+        <view class="dept-modal-close" onTap="closeDeptModal">确定</view>
+    </view>
+    <scroll-view scroll-y="{{true}}" class="dept-modal-body">
+        <checkbox-group onChange="onDeptCheckboxChange">
+            <label class="dept-modal-item" a:for="{{deptItems}}" a:key="{{item.id}}">
+                <checkbox value="{{item.id}}" checked="{{deptSelectedIds.indexOf(item.id) !== -1}}"></checkbox>
+                <text class="dept-name">{{item.name}}</text>
+            </label>
+        </checkbox-group>
+        <view class="dept-modal-empty" a:if="{{deptItems.length === 0}}">
+            <text>暂无部门列表</text>
+        </view>
+    </scroll-view>
+</view>
+
+<!-- 周选择弹窗 -->
+<view class="week-popup-mask" a:if="{{weekPopupVisible}}" onTap="closeWeekPopup" catchTouchMove="preventMove"></view>
+<view class="week-popup {{weekPopupVisible ? 'show' : ''}}" a:if="{{weekPopupVisible}}">
+    <view class="week-popup-header">
+        <text class="week-popup-title">选择周（截至当前第{{currentWeek}}周）</text>
+        <view class="week-popup-close" onTap="closeWeekPopup">关闭</view>
+    </view>
+    <scroll-view scroll-y="{{true}}" class="week-popup-body">
+        <view class="week-popup-item {{item.weekNum === (selectedWeekNum || currentWeek) ? 'active' : ''}}"
+              a:for="{{weekOptions}}" a:key="{{item.weekNum}}"
+              data-week-num="{{item.weekNum}}" onTap="onWeekSelect">
+            <text>{{item.label}}</text>
+        </view>
+    </scroll-view>
+</view>

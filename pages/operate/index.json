@@ -1,0 +1,6 @@
+{
+    "defaultTitle": "考勤",
+    "usingComponents": {
+        "user-search-box": "/components/UserSearchBox/UserSearchBox"
+    }
+}

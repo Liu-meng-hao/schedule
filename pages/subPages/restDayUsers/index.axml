@@ -1,0 +1,33 @@
+<view class="restday-users page-section">
+  <view class="search-row">
+    <am-search-bar
+      placeholder="搜索用户（姓名/部门/ID）"
+      showCancelButton="{{false}}"
+      focus="{{false}}"
+      value="{{keyword}}"
+      onChange="onKeywordChange"
+      onConfirm="onKeywordConfirm"
+      onClear="onKeywordClear"
+    ></am-search-bar>
+  </view>
+
+  <am-list>
+    <block a:for="{{filteredItems}}" a:key="{{item.user_id}}">
+      <list-item
+        arrow="{{false}}"
+        thumb="{{item.avatar}}"
+        lowerSubtitle="{{item.dept_name || ''}}"
+      >
+        {{item.user_name}}  <text class="restday-tag">{{item.day_name ? ('休息日：' + item.day_name) : '未设置'}}</text>
+      </list-item>
+    </block>
+  </am-list>
+
+  <view class="empty" a:if="{{!loading && filteredItems.length === 0}}">
+    <text>{{keyword ? '未找到匹配用户' : '暂无休息日数据'}}</text>
+  </view>
+
+  <view style="height:12px"></view>
+  <am-footer type="end" content="{{footer}}"></am-footer>
+</view>
+

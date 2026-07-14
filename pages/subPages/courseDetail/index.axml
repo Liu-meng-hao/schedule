@@ -1,0 +1,26 @@
+<view class="course-detail page-section">
+    <view style="height:20px"></view>
+    <view class="detail-card">
+        <view class="detail-item">
+            <text class="label">课程名称：</text>
+            <text class="value">{{course.course_name || '加载中...'}}</text>
+        </view>
+        <view class="detail-item">
+            <text class="label">任课教师：</text>
+            <text class="value">{{course.teacher || '-'}}</text>
+        </view>
+        <view class="detail-item">
+            <text class="label">上课地点：</text>
+            <text class="value">{{course.location || '-'}}</text>
+        </view>
+        <view class="detail-item">
+            <text class="label">上课时间：</text>
+            <text class="value">周{{week_str[course.day_of_week]}} 第{{course.section}}节</text>
+        </view>
+        <view class="detail-item">
+            <text class="label">上课周次：</text>
+            <text class="value">{{course.week_list || '-'}}</text>
+        </view>
+    </view>
+    <view style="height:20px"></view>
+</view>

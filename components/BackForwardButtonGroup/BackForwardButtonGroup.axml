@@ -1,0 +1,5 @@
+<view class="back-forward-btn-group">
+    <view class="item left" onTap="onPrevious">〈 {{previousTitle}}</view>
+    <view class="item" onTap="onNow"> {{nowTitle}}</view>
+    <view class="item right" onTap="onNext"> {{nextTitle}} 〉</view>
+</view>

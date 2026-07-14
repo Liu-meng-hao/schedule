@@ -1,0 +1,34 @@
+<am-list>
+  <view slot="header">课程权限</view>
+  <list-item disabled="{{true}}">
+    添加课程权限
+    <am-switch slot="extra" checked="{{hasAddCoursePower}}" onChange="addCoursePowerOnChange" controlled="{{true}}"></am-switch>
+  </list-item>
+  <list-item disabled="{{true}}">
+    修改课程权限
+    <am-switch slot="extra" checked="{{hasModifyCoursePower}}" onChange="modifyCoursePowerOnChange" controlled="{{true}}"></am-switch>
+  </list-item>
+  <list-item disabled="{{true}}">
+    删除课程权限
+    <am-switch slot="extra" checked="{{hasDeleteCoursePower}}" onChange="deleteCoursePowerOnChange" controlled="{{true}}"></am-switch>
+  </list-item>
+  <list-item disabled="{{true}}">
+    导入他人课程权限
+    <am-switch slot="extra" checked="{{canImportFromOther}}" onChange="inputOtherCourseOnChange" controlled="{{true}}"></am-switch>
+  </list-item>
+</am-list>
+<am-list>
+  <view slot="header">成员管理</view>
+  <list-item arrow="{{true}}" lowerSubtitle="删除用户课程、删除用户" onClick="onUserManagerClickEvent">用户管理</list-item>
+  <list-item arrow="{{true}}" lowerSubtitle="设置用户是否参与考勤" onClick="onUserAttendanceStatusEvent">用户考勤管理</list-item>
+  <list-item arrow="{{true}}" lowerSubtitle="查看用户设置的休息日（支持搜索）" onClick="onRestDayUsersEvent">用户休息日查看</list-item>
+</am-list>
+<am-list>
+  <view slot="header">系统设置</view>
+  <list-item arrow="{{true}}" lowerSubtitle="同步所有用户的钉钉信息到数据库" onClick="onSyncSysUserEvent">同步系统用户信息</list-item>
+  <list-item arrow="{{true}}" lowerSubtitle="更新钉钉后台设置部门到数据库" onClick="onSyncDepartmentEvent">同步部门信息</list-item>
+  <list-item arrow="{{true}}" lowerSubtitle="在列表中通过弹窗确认删除部门" onClick="onDeleteDepartmentEvent">删除部门</list-item>
+  <list-item arrow="{{true}}" onClick="onDeptAttendanceStatusEvent">部门考勤显示管理</list-item>
+  <list-item a:if="{{isShowAdminList}}" arrow="{{true}}" onClick="onAdminManagementEvent">添加删除管理员</list-item>
+</am-list>
+<view style="height:24px"></view>

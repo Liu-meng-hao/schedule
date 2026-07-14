@@ -1,0 +1,10 @@
+<view class="filter-operate page-section">
+  <view class="height-padding"></view>
+  <my-filter data="{{filterShowData}}" weeksIndex="{{weeksIndex}}" onGetFilterData="getFilterData" isShowLocationEidit="{{isShowLocationEidit}}" onClickedLocationEidit="onClickedLocationEiditEvent" ></my-filter>
+  <view class="tips">
+    提示：请仔细检查筛选条件，以免条件有误导致查询数据错误
+  </view>
+</view>
+
+<view style="height:17px"></view>
+<am-footer type="end" content="自动记录上次筛选 : )"></am-footer> 
