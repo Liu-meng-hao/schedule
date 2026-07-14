@@ -1,0 +1,180 @@
+.my-filter .section {
+    margin-top: 8pt;
+    background: #FFF;
+    padding: 8px 16px 0 16px;
+    color: var(--color-text-level-2);
+    border-radius: 4px;
+}
+
+.my-filter .section_title {
+    margin-top: 6pt;
+    margin-bottom: 6pt;
+    font-weight: bold;
+    padding: 0 0 3px 0;
+    border-bottom: var(--color-border) solid 1px;
+    color: var(--color-text-level-1);
+}
+
+.my-filter #dept_checkbox {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: fl ex-start;
+}
+
+.my-filter .cell {
+    padding-bottom: 8px;
+    line-height: 22px;
+}
+
+.my-filter #dept_checkbox .cell {
+    min-width: 40vw;
+}
+
+/* 组别 */
+
+.my-filter #group_checkbox {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.my-filter #group_checkbox .cell {
+    min-width: 15vw;
+}
+
+/* 性别 */
+
+.my-filter #sex_checkbox .cell {
+    min-width: 15vw;
+}
+
+/* 地点 */
+
+.my-filter #location_checkbox .cell {
+    min-width: 30vw;
+}
+
+/* 按钮 */
+
+.my-filter .btn-section {
+    width: 70vw;
+    height:10vw; 
+    position: fixed;
+    left: 15vw;
+    bottom: 6vh;
+    overflow: hidden;
+    border-radius: 5vw;
+    /* border:  1px rgb(209, 209, 209) solid;
+    border-bottom: none; */
+    box-shadow:  0  0 12px rgba(191,191,191,0.4);
+
+}
+
+.my-filter .btn-section button {
+    border: none;
+    border-radius: 0;
+    width: 35vw;
+    height:100%; 
+    line-height: 10vw;
+    font-size: 18px;
+}
+
+/* ---------------- */
+
+.my-filter .eidit-btn {
+    background-color: rgb(246, 246, 246);
+    color: rgba(25, 31, 37, 0.8);
+    border-radius: 3px;
+    padding: 2px 4px;
+    text-align: center;
+    position: relative;
+    bottom: 2px;
+    right: 2px;
+    float: right;
+    font-size: 12px;
+    box-shadow: 0 0 1rpx #BFBFBF;
+}
+
+.my-filter .eidit-btn-hover {
+    background-color: #BFBFBF;
+    transition: background-color 0.7s
+}
+
+/* --时间检索-- */
+.time-filter{
+  margin-top: 8pt;
+  background: #FFF;
+  padding: 6px 16px 0 16px;
+  border-radius:4px; 
+  color: var(--color-text-level-1);
+}
+.time-filter-btn{
+  height: 4vh;
+}
+.time-filter-title{
+  line-height: 3vh;
+  float: left;
+  font-weight: bold;
+  font-size: 13px;
+  color: var(--color-text-level-1);
+}
+ 
+
+.time-selection{
+  padding-top:2px;
+ 
+}
+.time-title{
+  height: 6vh;
+  line-height: 6vh;
+  color: var(--color-text-level-1);
+  /* border-top: var(--color-border) solid 1px; */
+}
+.time{
+  position: relative;
+}
+
+.weekFilter{
+  /* position: relative; */
+  height: 4vh;
+}
+.row {
+  width: 59vw;
+  float: left;
+  padding:0 28rpx ;
+  height: 4vh;
+  line-height: 4vh; 
+  color: var(--color-text-level-1);
+ 
+}
+.row-title {
+  float: left;
+  font-weight: bold;
+}
+
+.row-extra {
+  float: right;
+  color: #888;
+  flex:4;
+}
+ .time-switch{
+   position: absolute;
+   right: 10px;
+   top:6px;
+   float: right;
+   margin-top:-1px; 
+}
+
+.weekFilter{
+  background: #FFF;
+  font-size: 28rpx;
+  padding: 4px 0 2px 0;
+  border-radius:4px;
+}
+.week-text{
+  display: inline-block;
+  color: cornflowerblue;
+  padding: 0 16rpx;
+}

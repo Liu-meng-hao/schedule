@@ -1,0 +1,8 @@
+{
+    "defaultTitle":"课表",
+    "usingComponents":{
+        "schedule-table":"/components/ScheduleTable/ScheduleTable",
+        "my-picker":"/components/MyPicker/MyPicker",
+        "am-search-bar": "mini-ali-ui/es/search-bar/index"
+    }
+}

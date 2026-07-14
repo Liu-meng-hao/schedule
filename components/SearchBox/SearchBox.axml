@@ -1,0 +1,3 @@
+<view class="search-box">
+    <am-search-bar placeholder="{{placeholder}}" onInput="searchBoxOnSubmitOnInput" onSubmit="searchBoxOnSubmitOnInput" onClear="searchBoxOnClear" onFocus="onFocusEvent" onBlur="onBlurEvent"  focus="{{false}}" maxLength="20" showCancelButton="{{false}}"></am-search-bar>
+</view>

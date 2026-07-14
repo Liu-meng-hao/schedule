@@ -1,0 +1,10 @@
+<view class="page-section">
+  <am-list>
+    <view slot="header">选择要删除的部门</view>
+    <list-item a:for="{{deptList}}" a:key="{{item.id}}">
+      {{item.name}}
+      <view slot="extra" class="delete-btn" data-id="{{item.id}}" data-name="{{item.name}}" onTap="onDeleteTap">删除</view>
+    </list-item>
+  </am-list>
+  <am-footer type="end" content="{{footerContent}}"></am-footer>
+</view>

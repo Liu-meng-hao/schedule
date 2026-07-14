@@ -1,0 +1,154 @@
+<view class="operate schedule-page">
+    <!-- 导入他人课表：搜索用户 -->
+    <block a:if="{{importFromUserMode}}">
+        <user-search-box class="user-search-box" onClickedUser="searchBoxItemClickEvent" onLoadingFinished="onLoadingFinishedEvent"
+                        onClearSearchBox="onClearSearchBoxEvent" onFocus="onSearchBoxFocusEvent" onSubmit="onSearchBoxSubmitEvent"
+                        onBlur="onSearchBoxBlurEvent"></user-search-box>
+    </block>
+    <!-- 考勤：考勤详情（单页） -->
+    <block a:else>
+        <view class="page-section">
+            <!-- 考勤详情 -->
+            <view class="tab-panel">
+                
+                <!-- 紧凑型筛选卡片（与考勤状态相同） -->
+                <view class="compact-filter-card">
+                    <view class="compact-row" onTap="openDeptSelectModal">
+                        <text class="row-label">部门</text>
+                        <view class="row-content">
+                            <text class="row-val">{{deptSelectedNames.length ? (deptSelectedNames.length > 3 ? deptSelectedNames.slice(0, 3).join('、') + '等' + deptSelectedNames.length + '个' : deptSelectedNames.join('、')) : '全部'}}</text>
+                            <text class="iconfont icon-arrow-right">></text>
+                        </view>
+                    </view>
+                    <view class="divider"></view>
+                    <view class="compact-row time-row">
+                        <view class="time-label-group">
+                            <text class="row-label">时间</text>
+                            <text class="time-summary">{{weekArray[slotsWeekIndex]}} {{dayOfWeekArray[slotsDayIndex]}} {{sectionArray[slotsSectionIndex]}}</text>
+                        </view>
+                        <view class="time-controls">
+                            <picker class="mini-picker" mode="selector" range="{{weekArray}}" value="{{slotsWeekIndex}}" onChange="onSlotsWeekChange">
+                                <view class="picker-btn">{{weekArray[slotsWeekIndex]}}</view>
+                            </picker>
+                            <picker class="mini-picker" mode="selector" range="{{dayOfWeekArray}}" value="{{slotsDayIndex}}" onChange="onSlotsDayChange">
+                                <view class="picker-btn">{{dayOfWeekArray[slotsDayIndex]}}</view>
+                            </picker>
+                            <picker class="mini-picker" mode="selector" range="{{sectionArray}}" value="{{slotsSectionIndex}}" onChange="onSlotsSectionChange">
+                                <view class="picker-btn">{{sectionArray[slotsSectionIndex]}}</view>
+                            </picker>
+                        </view>
+                    </view>
+                    <view class="action-bar">
+                        <view class="reset-btn-small" onTap="refreshDetailToCurrent">回到当前</view>
+                        <button type="primary" size="mini" onTap="fetchAttendanceDetailSnapshot" class="query-btn-small">查询</button>
+                        <view class="copy-text-btn" onTap="copyAttendanceText">复制考勤情况</view>
+                    </view>
+                </view>
+
+                <!-- 副文案两行：上=考勤节次，下=实时时段 / 固定时段 -->
+                <view class="detail-status-subline" a:if="{{detailStatusLine1 || detailStatusLine2}}">
+                    <text class="detail-status-subtext detail-status-line1" a:if="{{detailStatusLine1}}">{{detailStatusLine1}}</text>
+                    <text class="detail-status-subtext detail-status-line2" a:if="{{detailStatusLine2}}">{{detailStatusLine2}}</text>
+                </view>
+
+                <!-- 五种状态：应到 / 未到 / 迟到 / 已到 / 请假 -->
+                <view class="detail-state-btns">
+                    <view class="detail-state-btn {{detailSelectedState === 'should' ? 'active blue' : ''}}" onTap="onDetailStateTap" data-state="should">应到 {{detailCounts.should || 0}}</view>
+                    <view class="detail-state-btn {{detailSelectedState === 'absent' ? 'active red' : ''}}" onTap="onDetailStateTap" data-state="absent">未到 {{detailCounts.absent || 0}}</view>
+                    <view class="detail-state-btn {{detailSelectedState === 'late' ? 'active amber' : ''}}" onTap="onDetailStateTap" data-state="late">迟到 {{detailCounts.late || 0}}</view>
+                    <view class="detail-state-btn {{detailSelectedState === 'present' ? 'active green' : ''}}" onTap="onDetailStateTap" data-state="present">已到 {{detailCounts.present || 0}}</view>
+                    <view class="detail-state-btn {{detailSelectedState === 'leave' ? 'active orange' : ''}}" onTap="onDetailStateTap" data-state="leave">请假 {{detailCounts.leave || 0}}</view>
+                </view>
+
+                <!-- 周考勤总结（仅管理员/超管，单独一行） -->
+                <view class="detail-weekly-row" a:if="{{isAdmin}}">
+                    <view class="detail-weekly-btn" onTap="onWeeklyRankingTap">周考勤总结</view>
+                </view>
+
+                <view class="attendance-result-card">
+                    <view class="card-header-small">
+                        <text class="card-title-small">{{detailStateLabel}}</text>
+                    </view>
+                    <view class="result-content-box" a:if="{{detailLoading}}">
+                        <text class="loading-text">查询中...</text>
+                    </view>
+                    <scroll-view a:elif="{{detailUserList.length > 0}}" scroll-y="{{true}}" class="slots-user-list">
+                        <view class="slots-user-item {{(detailSelectedState === 'leave' || ((detailSelectedState === 'absent' || detailSelectedState === 'late') && isAdmin)) ? 'clickable' : ''}}" a:for="{{detailUserList}}" a:key="{{index}}"
+                              data-user-id="{{item.user_id}}" data-user-name="{{item.name}}" data-rest-day="{{item._restDay}}"
+                              onTap="onDetailUserItemTap">
+                            <image class="slots-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+                            <view class="slots-info">
+                                <view class="slots-name-row">
+                                    <text class="slots-name">{{item.name}}</text>
+                                    <text class="rest-day-badge" a:if="{{item._restDay}}">休息日</text>
+                                </view>
+                                <text class="slots-dept">{{item.department || '未设置部门'}}</text>
+                                <text class="slots-hint" a:if="{{(detailSelectedState === 'present' || detailSelectedState === 'late') && item.check_time_short}}">打卡 {{item.check_time_short}}</text>
+                                <text class="slots-hint" a:if="{{detailSelectedState === 'leave' && isAdmin}}">点击查看请假明细</text>
+                                <text class="slots-hint" a:if="{{(detailSelectedState === 'absent' || detailSelectedState === 'late') && isAdmin}}">点击代签</text>
+                            </view>
+                        </view>
+                    </scroll-view>
+                    <view class="result-content-box" a:elif="{{detailError}}">
+                        <text class="error-text">{{detailError}}</text>
+                    </view>
+                    <view class="result-content-box empty-state" a:else>
+                        <text>{{detailEmptyHint || '暂无数据'}}</text>
+                    </view>
+                </view>
+            </view>
+
+        </view>
+
+        <!-- 用户请假明细弹窗（仅管理员） -->
+        <view class="leave-detail-mask" a:if="{{leaveDetailVisible}}" onTap="closeLeaveDetailModal" disable-scroll="{{true}}"></view>
+        <view class="leave-detail-popup {{leaveDetailVisible ? 'show' : ''}}" a:if="{{leaveDetailVisible}}">
+            <view class="modal-header">
+                <text class="modal-title">请假明细 - {{leaveDetailUserName || '用户'}}</text>
+                <view class="modal-close" onTap="closeLeaveDetailModal">关闭</view>
+            </view>
+            <scroll-view scroll-y="{{true}}" class="leave-detail-body">
+                <view class="result-content-box" a:if="{{leaveDetailLoading}}">
+                    <text class="loading-text">加载中...</text>
+                </view>
+                <view class="result-content-box" a:elif="{{leaveDetailError}}">
+                    <text class="error-text">{{leaveDetailError}}</text>
+                </view>
+                <block a:elif="{{leaveDetailData}}">
+                    <scroll-view a:if="{{leaveDetailData.items && leaveDetailData.items.length > 0}}" scroll-y="{{true}}" class="leave-list leave-list-simple">
+                        <view class="leave-item-simple" a:for="{{leaveDetailData.items}}" a:key="{{index}}">
+                            <text class="leave-line">请假类型：{{item.leaveTypeLabel}}</text>
+                            <text class="leave-line">开始时间：{{item.startTimeShort}}</text>
+                            <text class="leave-line">结束时间：{{item.endTimeShort}}</text>
+                            <text class="leave-line" a:if="{{item.durationText}}">时长：{{item.durationText}}</text>
+                            <text class="leave-line" a:if="{{item.remark}}">请假事由：{{item.remark}}</text>
+                        </view>
+                    </scroll-view>
+                    <view class="result-content-box empty-state" a:else>
+                        <text>该时段暂无请假记录</text>
+                    </view>
+                </block>
+            </scroll-view>
+        </view>
+    </block>
+
+    <!-- 部门筛选弹框 (Mask + Popup) -->
+    <view class="dept-modal-mask" a:if="{{deptSelectOpen}}" onTap="closeDeptSelectModal" disable-scroll="{{true}}"></view>
+    <view class="dept-modal-popup {{deptSelectOpen ? 'show' : ''}}" disable-scroll="{{false}}">
+        <view class="modal-header">
+            <text class="modal-title">选择部门</text>
+            <view class="modal-close" onTap="closeDeptSelectModal">确定</view>
+        </view>
+        <scroll-view scroll-y="{{true}}" class="modal-body">
+             <checkbox-group onChange="onDeptCheckboxChange">
+                <label class="dept-modal-item" a:for="{{deptItems}}" a:key="{{item.id}}">
+                    <checkbox value="{{item.id}}" checked="{{deptSelectedIds.indexOf(item.id) !== -1}}"></checkbox>
+                    <text class="dept-name">{{item.name}}</text>
+                </label>
+            </checkbox-group>
+            <view class="dept-modal-empty" a:if="{{deptItems.length === 0}}">
+                <text>暂无部门列表，仅管理员可筛选部门。当前显示全部人员。</text>
+            </view>
+        </scroll-view>
+    </view>
+</view>

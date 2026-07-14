@@ -1,0 +1,10 @@
+{
+    "defaultTitle": "用户管理",
+    "usingComponents": {
+        "am-swipe-action": "mini-ali-ui/es/swipe-action/index",
+        "list-item": "mini-ali-ui/es/list/list-item/index",
+        "search-box": "/components/SearchBox/SearchBox",
+        "am-footer": "mini-ali-ui/es/footer/index",
+        "am-list": "mini-ali-ui/es/list/index"
+    }
+}

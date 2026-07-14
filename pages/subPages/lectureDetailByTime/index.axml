@@ -1,0 +1,44 @@
+<view class="lecture-detail page-section">
+<scroll-view scroll-y="{{true}}"  style="height: 100vh;" onScrollToLower="lower" scroll-into-view="{{toView}}" scroll-top="{{scrollTop}}">
+    <view class="page-title">
+    第<text class="title-text">{{weeks_str[weeks]}}</text>周
+    周<text class="title-text">{{week_str[week]}}</text>
+    第<text a:if="{{lec[startLecture]!=lec[endLecture]}}"><text class="title-text">{{lec[startLecture]}}</text>-</text>
+    <text class="title-text">{{lec[endLecture]}}</text>节
+    </view>
+
+    <data-show-panel names="{{['无课','有课','无课请假']}}" values="{{topValues}}" onClicked="onPanelClickedEvent"></data-show-panel>
+    <view a:if="{{digitalIndex===0}}">
+        <view class="section-title">无课人员</view>
+        <view hidden="{{noneClassUserList.length<=0}}">
+            <user-table  userLists="{{noneClassUserList}}" onGetUserid="getUserId"></user-table>
+        </view>
+        <!-- <view hidden="{{noneClassUserList.length<=0}}" class="load-more">
+            <button type="primary" size="mini" loading="{{isLoading}}" disabled="{{!noneClassHasMore}}" onTap="loadMore">加载更多</button>
+        </view> -->
+    </view>
+    <view a:if="{{digitalIndex===1}}">
+        <view class="section-title">有课人员</view>
+        <view hidden="{{haveClassUserList.length<=0}}">
+            <user-table userLists="{{haveClassUserList}}" onGetUserid="getUserId"></user-table>
+        </view>
+        <!-- <view hidden="{{haveClassUserList.length<=0}}" class="load-more">
+            <button type="primary" size="mini" loading="{{isLoading}}" disabled="{{!havaClassHasMore}}" onTap="loadMore">加载更多</button>
+        </view> -->
+    </view>
+    <view a:if="{{digitalIndex===2}}">
+        <view class="section-title">无课请假人员</view>
+        <view hidden="{{leaveUserList.length<=0}}">
+            <user-table userLists="{{leaveUserList}}" onGetUserid="getUserId"></user-table>
+        </view>
+        <!-- <view hidden="{{leaveUserList.length<=0}}" class="load-more">
+            <button a:if="{{false}}" type="primary" size="mini" loading="{{isLoading}}" disabled="{{!leaveClassHasMore}}" onTap="loadMore">加载更多</button>
+        </view> -->
+    </view>
+    <view class="bottom">
+      <am-footer type="end" content="{{bottomTip}}"></am-footer>
+    </view>
+    <view a:if="{{digitalIndex>-1}}" style="height:25px"></view>
+    </scroll-view>
+
+</view>

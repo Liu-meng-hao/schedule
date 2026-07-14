@@ -1,0 +1,29 @@
+<view class="slots-users page-section">
+  <view class="big-title">周{{dayOfWeekText}}第{{section}}节课</view>
+
+  <data-show-panel names="{{['无课','有课','请假']}}" values="{{topValues}}" onClicked="onPanelClickedEvent"></data-show-panel>
+
+  <view class="loading" a:if="{{loading}}">加载中...</view>
+
+  <block a:else>
+    <view a:if="{{tabIndex === 0}}">
+      <view class="section-title">无课人员</view>
+      <user-table a:if="{{noneUsers.length > 0}}" userLists="{{noneUsers}}" onGetUserid="onUserAction"></user-table>
+      <view class="empty" a:else>暂无数据</view>
+    </view>
+    <view a:if="{{tabIndex === 1}}">
+      <view class="section-title">有课人员</view>
+      <user-table a:if="{{haveUsers.length > 0}}" userLists="{{haveUsers}}" onGetUserid="onUserAction"></user-table>
+      <view class="empty" a:else>暂无数据</view>
+    </view>
+    <view a:if="{{tabIndex === 2}}">
+      <view class="section-title">请假人员</view>
+      <user-table a:if="{{leaveUsers.length > 0}}" userLists="{{leaveUsers}}" onGetUserid="onUserAction"></user-table>
+      <view class="empty" a:else>暂无数据</view>
+    </view>
+  </block>
+
+  <view style="height:12px"></view>
+  <am-footer type="end" content="{{bottomTip}}"></am-footer>
+</view>
+

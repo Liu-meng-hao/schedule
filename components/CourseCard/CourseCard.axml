@@ -1,0 +1,26 @@
+<view a:if="{{data}}" class="course-card">
+    <view class="card" onTap="clickEvent">
+        <view class="title">
+              {{data.title}}
+        </view>
+        <view class="content">
+            <view class="top">
+                <view a:if="{{data.teacher}}" class="info bg-green">
+                    {{data.teacher}}
+                </view>
+                <view class="info bg-red">
+                     {{data.locate}}
+                </view>
+                <view a:if="{{data.week}}" class="info bg-blue">
+                   {{data.week}}周
+                </view>
+                <view a:if="{{data.weekFrequency}}" class="info bg-orange">
+                   {{data.weekFrequency}}
+                </view>
+            </view>
+            <view a:if="{{data.desc}}" class="down">
+                <text class="desc">{{data.desc}}</text>
+            </view>
+        </view>
+    </view>
+</view>

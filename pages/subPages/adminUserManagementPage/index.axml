@@ -1,0 +1,8 @@
+<user-search-box onClickedUser="onClickedSearchUserEvent" onClearSearchBox="onClearSearchBoxEvent"></user-search-box>
+<am-title class="title">管理员列表</am-title>
+<block a:for="{{adminList}}">
+    <am-swipe-action key="{{item.userid}}" extra={{userid:item.userid}} right="{{[{ type: 'delete', text: '删除管理员' }]}}" onSwipeStart="onSwipeStartEvent" onRightItemClick="onRightItemClickEvent">
+        <list-item disabled="{{true}}" arrow="{{true}}" thumb="{{item.u_avatar}}">{{item.u_name}}</list-item>
+    </am-swipe-action>
+</block>
+<am-footer type="end" content="通过搜索来添加管理员:)"></am-footer>

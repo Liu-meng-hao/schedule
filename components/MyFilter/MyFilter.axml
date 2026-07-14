@@ -1,0 +1,98 @@
+<view class="my-filter">
+  <form onSubmit="formSubmit" onReset="formReset">
+  <view class="time">
+     <view class="weekFilter">
+            <!-- 选择周 -->
+                <picker onChange="onChange_week" value="{{weeksIndex}}" range="{{weeks}}" name="week_checkbox">
+                <view class="row">
+                  <view class="row-title">选择时间</view>
+                    <view class="row-extra">
+                    当前
+                    〈 
+                      <view class="week-text">
+                          {{weeks[weeksIndex]}}
+                      </view>
+                    〉
+                  </view>
+                  </view>
+                </picker>
+              </view>
+            <!-- 时间段检索开关 -->
+                <view class="time-switch">
+                  <switch onChange="switchChange" name="switch_checkbox"></switch>
+                </view>
+  </view>
+      <view class="time-filter " a:if="{{switch1}}" >
+        <!-- 时间选择器 -->
+        <view class="time-selection">
+          <!-- 选择第几周周几 -->
+          <view class="time-title">请选择周几第几节到第几节</view>
+          <picker-view value="{{lecValues}}" onChange="onChange_lec"  name="lecs_checkbox">
+            <picker-view-column>
+              <view a:for="{{which_week}}" a:for-index="week_idx" a:key="{{week_idx}}" >{{item}}</view>
+            </picker-view-column>
+            <picker-view-column>
+              <view a:for="{{which_lec}}" a:for-index="start_lec" a:key="{{start_idx}}">{{item}}</view>
+            </picker-view-column>
+            <picker-view-column>
+              <view a:for="{{which_lec}}" a:for-index="end_lec" a:key="{{end_idx}}">{{item}}</view>
+            </picker-view-column>
+          </picker-view>
+        </view>
+      </view>
+    <view class="section">
+      <!-- 部门 -->
+      <view class="section_title">部门</view>
+      <checkbox-group name="dept_checkbox" id="dept_checkbox">
+        <label a:for="{{data.departmentList}}" a:for-item="itm" a:for-index="d_idx" class="cell" a:key="d_idx">
+          <checkbox value="{{itm.did}}" checked="{{checkedData.deptCheckedList[d_idx]}}"></checkbox>
+          {{itm.dname}}
+        </label>
+      </checkbox-group>
+    </view>
+     <!-- 地点 -->
+    <view class="section">
+      <view class="section_title">
+        地点
+        <view a:if="{{isShowLocationEidit}}" class="eidit-btn" data-type="location" onTap="onClickedEiditEvent" hover-start-time="0" hover-stay-time="200" hover-class="eidit-btn-hover">编辑</view>
+      </view>
+      <checkbox-group name="location_checkbox" id="location_checkbox">
+        <label a:for="{{data.locationList}}" a:for-item="itm" a:for-index="l_idx" class="cell" a:key="d_idx">
+          <checkbox value="{{itm}}" checked="{{checkedData.locationCheckedList[l_idx]}}"></checkbox>
+          {{itm}}
+        </label>
+      </checkbox-group>
+    </view>
+      <!-- 性别 -->
+    <view class="section">
+      <view class="section_title">性别</view>
+      <checkbox-group name="sex_checkbox" id="sex_checkbox">
+        <label class="cell">
+          <checkbox value="0" checked="{{checkedData.sexCheckedList[0]}}"></checkbox>
+          男
+        </label>
+        <label>
+          <checkbox value="1" checked="{{checkedData.sexCheckedList[1]}}"></checkbox>
+          女
+        </label>
+      </checkbox-group>
+    </view>
+    <!-- 组别 -->
+    <view class="section">
+      <view class="section_title">
+        组别
+        <view a:if="{{isShowGroupEidit}}" class="eidit-btn" data-type="group" onTap="onClickedEiditEvent" hover-start-time="0" hover-stay-time="200" hover-class="eidit-btn-hover">编辑</view>
+      </view>
+      <checkbox-group name="group_checkbox" id="group_checkbox">
+        <label a:for="{{data.groupList}}" a:for-item="itm" a:for-index="g_idx" class="cell" a:key="g_idx">
+          <checkbox value="{{g_idx}}" checked="{{checkedData.groupCheckedList[g_idx]}}"></checkbox>
+          {{g_idx}}
+        </label>
+      </checkbox-group>
+    </view>
+    <view class="btn-section">
+      <button formType="reset" size="mini" type="default">重置</button>
+      <button formType="submit" size="mini" type="primary">确定</button>
+    </view>
+  </form>
+</view>

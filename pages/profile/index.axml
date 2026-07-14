@@ -1,0 +1,20 @@
+<view class="profile">
+  <picture-box name="{{baseInfoData.name}}" title="{{userType}}" time="{{lastSyncTime}}" img_url="{{avatar}}"></picture-box>
+  <user-info-table data="{{baseInfoData}}"></user-info-table>
+  <view class="tips">提示:请及时检查你的信息，如果有误请及时同步钉钉信息</view>
+  <view class="section-title"></view>
+  <item-button title="同步我的钉钉信息" tips="点击进行" onClickedEvent="syncUserDataEvent"></item-button>
+  <item-button title="导入他人课表" tips="点击进入" onClickedEvent="inputFromOtherEvent"></item-button>
+  <item-button title="导入课表文件" tips="选择Excel后上传" onClickedEvent="inputFromFileEvent"></item-button>
+  <item-button title="休息日" tips="{{restDay && restDay.day_name ? restDay.day_name : '未设置'}}" onClickedEvent="onRestDayClick"></item-button>
+  <item-button title="小程序使用说明" tips="点击查看" onClickedEvent="onClickDocEvent"></item-button>
+  <!-- <item-button title="问题反馈" tips="点击反馈" onClickedEvent=""/> -->
+  <item-button a:if="{{isAdmin}}" title="管理界面" tips="点击进入" onClickedEvent="onClickedAdminEvent"></item-button>
+  <item-button a:if="{{isSuperAdmin}}" title="管理员管理" tips="点击进入" onClickedEvent="onClickedAddAdminEvent"></item-button>
+</view>
+<!-- <am-footer  type="end" content="© 2021 三月软件 刘启春 & 郭静庭 & 许学森 & 王俊聪 & 王祉凯"></am-footer> -->
+<view class="foot">
+  <view class="foot-title"> © 2023 家族七期 & 2024 全栈一期</view>
+  <view class="one"> 马华恩 & 杨春露</view>
+  <view class="tow"> 刘梦豪</view>
+</view>

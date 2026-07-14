@@ -1,0 +1,14 @@
+<search-box onGetSearchValue="onGetSearchValueEvent" onClearSearchBox="onClearSearchBoxEvent"></search-box>
+<scroll-view scroll-y="{{true}}" style="height: 100vh;">
+  <am-list>
+    <view slot="header">用户考勤管理</view>
+    <list-item a:for="{{userList}}" a:key="{{item.id}}" disabled="{{true}}" thumb="{{item.u_avatar}}" lowerSubtitle="{{item.u_institute+' '+item.u_class+' '+item.u_location}}">
+      {{item.u_name}}
+      <view slot="extra" class="switch-wrap" data-id="{{item.id || item.userid}}" onTap="onUserAttendanceSwitchTap">
+        <text class="switch-text">{{item.attendanceEnabled ? '参与考勤' : '不参与考勤'}}</text>
+        <am-switch checked="{{item.attendanceEnabled}}" controlled="{{true}}"></am-switch>
+      </view>
+    </list-item>
+  </am-list>
+  <am-footer type="end" content="{{footerContent}}"></am-footer>
+</scroll-view>

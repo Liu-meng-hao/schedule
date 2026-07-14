@@ -1,0 +1,25 @@
+.back-forward-btn-group{
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-around;
+    align-items: center
+}
+
+.back-forward-btn-group .item {
+    height: 30px;
+    line-height: 30px;
+    padding: 0 16px;
+    margin: 8px 0;
+    background: #FFF;
+    border-radius: 3px;
+    font-weight: bold;
+    border: 1px solid rgb(245, 245, 245);
+}
+
+.back-forward-btn-group .left{
+    padding: 0 20px 0 12px;
+}
+
+.back-forward-btn-group .right{
+    padding: 0 12px 0 20px;
+}

@@ -1,0 +1,36 @@
+<view class="user-info-table">
+    <view class="table">
+        <view class="row">
+            <view class="key">
+            姓名
+            </view>
+            <view class="value">
+            {{data.name}}
+            </view>
+        </view>
+        <view class="row">
+            <view class="key">
+            部门
+            </view>
+            <view class="value">
+            {{data.dept}}
+            </view>
+        </view>
+        <view class="row">
+            <view class="key">
+            电话
+            </view>
+            <view class="value">
+            {{data.phone}}
+            </view>
+        </view>
+        <view class="row">
+            <view class="key">
+            身份
+            </view>
+            <view class="value">
+            {{data.identity}}
+            </view>
+        </view>
+    </view>
+</view>

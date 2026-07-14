@@ -1,0 +1,28 @@
+@import "/app.acss";
+
+.slots-users {
+  padding-top: 8px;
+}
+
+.big-title{
+  text-align:center;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text-level-1);
+  padding: 14px 0 8px 0;
+}
+
+.section-title {
+  padding: 8px 4px;
+  color: var(--color-text-level-1);
+  font-weight: 600;
+}
+
+.loading, .empty {
+  background: #fff;
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--color-text-level-2);
+  border-radius: 8px;
+}
+

@@ -1,0 +1,9 @@
+{
+  "defaultTitle": "部门考勤状态",
+  "usingComponents": {
+    "am-list": "mini-ali-ui/es/list/index",
+    "list-item": "mini-ali-ui/es/list/list-item/index",
+    "am-switch": "mini-ali-ui/es/am-switch/index",
+    "am-footer": "mini-ali-ui/es/footer/index"
+  }
+}

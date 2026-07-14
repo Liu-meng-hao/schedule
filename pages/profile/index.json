@@ -1,0 +1,9 @@
+{
+  "defaultTitle": "我的信息",
+  "usingComponents": {
+    "picture-box": "./component/PictureBox/PictureBox",
+    "user-info-table": "/components/UserInfoTable/UserInfoTable",
+    "item-button": "/components/ItemButton/ItemButton",
+    "am-footer": "mini-ali-ui/es/footer/index"
+  }
+}

@@ -1,0 +1,14 @@
+.page-section {
+  padding-bottom: 24px;
+}
+
+.switch-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.switch-text {
+  font-size: 12px;
+  color: #8a8a8a;
+  margin-right: 8px;
+}

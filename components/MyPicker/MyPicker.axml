@@ -1,0 +1,12 @@
+<view class="my-picker">
+  <view class="content">
+    <view class="title">
+        {{title}}
+    </view>
+    <picker  onChange="bindPickerChange" value="{{index}}" range="{{array}}">
+      <view class="picker">
+        当前〈<text class="selected">{{array[index]}}</text> 〉
+      </view>
+    </picker>
+  </view>
+</view>

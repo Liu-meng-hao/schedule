@@ -1,0 +1,10 @@
+<view class="item-buttom" >
+  <view class="content">
+    <view class="title">
+        {{title}}
+    </view>
+    <view class="tips" onTap="clickedEvent">
+        {{tips}} 〉
+    </view>
+  </view>
+</view>

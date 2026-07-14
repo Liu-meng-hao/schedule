@@ -1,0 +1,31 @@
+.my-picker .content{
+    height: 30px;
+    background: #FFF;
+    margin: 8px 0;
+
+    display:flex;
+    flex-flow:row nowrap;
+    justify-content: space-between;
+
+    border-radius: 3px;
+}
+
+.my-picker .content .title{
+    line-height: 32px;
+    font-weight: bold;
+    padding:0 8px;
+}
+
+
+.my-picker .content .picker{
+    line-height: 30px;
+    color: var(--color-text-level-3);
+    padding: 0 8px;
+}
+
+.my-picker .content .picker .selected{
+    line-height: 30px;
+    text-align: center;
+    padding:0 8px;
+    color: var(--color-blue)
+}

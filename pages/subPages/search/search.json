@@ -1,0 +1,6 @@
+{
+  "defaultTitle": "搜索界面",
+  "usingComponents": {
+    "user-search-box":"/components/UserSearchBox/UserSearchBox"
+  }
+}

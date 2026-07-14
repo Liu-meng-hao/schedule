@@ -1,0 +1,35 @@
+<view class="schedule-table">
+    <view class="table">
+        <view class="tr week-tr">
+            <view class="td bg-blue">{{month}}月</view>
+            <view class="td {{d_idx===(nowWeek-1)?'now-week':'bg-blue'}}" a:for="{{days}}" a:for-index="d_idx" a:key={{d_idx*6}}>
+                <text class="cell">
+                    {{item}}
+                </text>
+                <text class="cell">
+                    {{weeks[d_idx]}}
+                </text>
+            </view>
+        </view>
+        <block a:for="{{mainValues}}" a:for-index="mv_idx">
+            <view a:key="{{23+mv_idx*2}}" class="tr">
+                <view class="td lesson-td">
+                    <text class="top">
+                        {{lessonTimes[mv_idx].startTime}}
+                    </text>
+                    <text class="mid">
+                         {{mv_idx+1}}
+                    </text>
+                    <text class="bottom">
+                        {{lessonTimes[mv_idx].endTime}}
+                    </text>
+                </view>
+                <view class="td {{mode === 'stats' ? 'stats-cell' : ''}}" a:for="{{item}}" a:for-item="data" a:for-index="i_idx" a:key="{{mv_idx*5+8*i_idx}}" data-lesson="{{mv_idx+1}}" data-week="{{i_idx+1}}" onTap="cellClickEvent">
+                    <text class="top">{{data.top}}</text>
+                    <text class="mid" a:if="{{mode !== 'stats'}}">{{data.mid}}</text>
+                    <text class="bottom">{{data.bottom}}</text>
+                </view>
+            </view>
+        </block>
+    </view>
+</view>

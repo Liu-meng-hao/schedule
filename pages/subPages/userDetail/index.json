@@ -1,0 +1,8 @@
+{
+    "defaultTitle":"用户详细信息",
+    "usingComponents":{
+        "user-info-table":"/components/UserInfoTable/UserInfoTable",
+        "schedule-table":"/components/ScheduleTable/ScheduleTable",
+        "back-forward-button-group":"/components/BackForwardButtonGroup/BackForwardButtonGroup"
+    }
+}

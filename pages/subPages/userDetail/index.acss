@@ -1,0 +1,25 @@
+
+/* .user-detail .user-detail-padding{
+    padding:9px 0;
+} */
+
+.user-detail .section-title{
+    padding: 8px 0;
+    padding-left:2px;
+    font-weight: bold;
+    font-size: var(--font-size-bigger);
+}
+
+.user-detail .section-title-16{
+    padding: 37px 0 8px 0;
+    padding-left:2px;
+    font-weight: bold;
+}
+
+.user-detail .back-forward-button{
+    margin: 19px 0 8px 0;
+}
+
+.user-detail .import-ta-section {
+    margin: 16px 0;
+}

@@ -1,0 +1,19 @@
+.data-show-panel .container{
+    display: flex;
+    flex-direction:row;
+    justify-content: space-around;
+    padding:8px 0 8px 0;
+}
+
+.data-show-panel .part .top{
+    width: 100%;
+    font-size: 48px;
+    text-align: center;
+}
+
+.data-show-panel .part .down{
+    width: 100%;
+    text-align: center;
+    font-weight: bold;
+    color: var(--color-text-leave-2);
+}

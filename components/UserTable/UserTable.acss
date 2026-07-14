@@ -1,0 +1,70 @@
+.user-table {
+    border: var(--color-border) solid 1px;
+    border-radius: 12rpx;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.user-table .tr {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    box-sizing: border-box;
+    border-bottom: var(--color-border) solid 1px;
+}
+
+.user-table .td {
+    text-align: center;
+    padding: 4px 0 4px 0;
+    border-right: var(--color-border) solid 1px;
+    box-sizing: border-box;
+}
+
+.user-table .td {
+    font-size: var(--font-size-medium);
+}
+
+.user-table .body .td:last-child {
+    border-right: none;
+}
+
+.user-table .body .tr:last-child {
+    border-bottom: none;
+}
+
+.user-table .flex-1 {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-table .flex-2 {
+    flex: 2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-table .flex-3 {
+    flex: 3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-table .flex-4 {
+    flex: 4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 标题 */
+
+.user-table .title .tr {
+    background: var(--color-blue);
+    color: #FFFFFF;
+    font-weight: bold;
+}

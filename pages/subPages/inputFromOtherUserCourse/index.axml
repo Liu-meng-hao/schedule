@@ -1,0 +1,22 @@
+<view class="input-from-other-user-course">
+  <view a:if="{{!fileOnlyMode}}" class="import-section">
+    <view class="section-title">导入他人课表</view>
+    <button type="primary" onTap="onCopyFromUserEvent" disabled="{{isCopyingFromUser}}">
+      {{isCopyingFromUser ? "导入中..." : (copyFromUserName ? "导入 " + copyFromUserName + " 的课表" : "从他人课表导入")}}
+    </button>
+  </view>
+  <view class="import-section">
+    <view class="section-title">上传课表文件</view>
+    <view a:if="{{isPc}}">
+      <button type="primary" onTap="onChooseFileEvent">选择课表文件</button>
+      <view class="file-name">{{selectedFileName || "未选择文件"}}</view>
+      <button type="primary" onTap="onUploadFileEvent" disabled="{{!selectedFilePath || isUploading}}">
+        {{isUploading ? "导入中..." : "开始导入"}}
+      </button>
+    </view>
+    <view a:else class="mobile-upload-tip">
+      <text class="tip-text">该功能仅支持PC端</text>
+    </view>
+  </view>
+  <am-footer type="end" content="{{fileOnlyMode ? '选择课表文件后上传导入' : '导入他人课表或选择课表文件后上传导入'}}"></am-footer>
+</view>

@@ -1,0 +1,6 @@
+<view class="user-search-box">
+  <am-search-bar placeholder="搜索用户(用户名、部门、手机号)"  onSubmit="searchBoxOnSubmit" onInput="searchBoxOnSubmitOnInput" onClear="searchBoxOnClear" maxLength="20" onFocus="onFocusEvent" onBlur="onBlurEvent"></am-search-bar>
+  <am-list a:if="{{userList.length>0}}">
+    <list-item a:for="{{userList}}" a:for-index="idx" a:key="{{idx}}" onClick="listItemOnClick" a:key="{{idx}}" class="list-item" thumb="{{item.u_avatar}}" data-user="{{item}}" arrow="{{false}}" borderRadius="{{true}}" upperSubtitle="{{item.u_institute+' '+item.u_class+' '+item.u_location}}">{{item.u_name}}</list-item>
+  </am-list>
+</view>

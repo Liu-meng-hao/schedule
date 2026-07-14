@@ -1,0 +1,8 @@
+{
+  "defaultTitle": "详细信息",
+  "usingComponents": {
+    "data-show-panel": "/components/DataShowPanel/DataShowPanel",
+    "user-table": "/components/UserTable/UserTable",
+    "am-footer": "mini-ali-ui/es/footer/index"
+  }
+}

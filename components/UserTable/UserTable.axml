@@ -1,0 +1,44 @@
+<view class="user-table">
+
+    <view class="title">
+        <view class="tr">
+            <view class="td flex-1">
+        序
+            </view>
+            <view class="td flex-2">
+        姓名
+            </view>
+            <view class="td flex-2">
+        地点
+            </view>
+            <view class="td flex-3">
+        部门
+            </view>
+            <view class="td flex-4">
+        其他信息
+            </view>
+        </view>
+    </view>
+    <view class="body">
+        <!-- <scroll-view scroll-y="{{true}}"  style="height: 220px;" onScrollToLower="lower" scroll-into-view="{{toView}}" scroll-top="{{scrollTop}}"> -->
+          <view class="tr" a:for="{{userLists}}" a:for-index="tr_idx" a:key="tr_idx" 
+            data-user="{{item}}" onTap="rowClickEvent">
+            <view class="td flex-1">
+          {{tr_idx+1}}
+            </view>
+            <view class="td flex-2">
+          {{item.name}}
+            </view>
+            <view class="td flex-2">
+          {{item.location}}
+            </view>
+            <view class="td flex-3">
+          {{item.dept}}
+            </view>
+            <view class="td flex-4">
+          {{item.info}}
+            </view>
+        </view>
+        <!-- </scroll-view> -->
+    </view>
+</view>

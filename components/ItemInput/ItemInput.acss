@@ -1,0 +1,27 @@
+.item-input .content {
+    height: 30px;
+    background: #FFF;
+    margin: 8px 0;
+    display: flex;
+    flex-flow: row nowrap;
+    border-radius: 3px;
+}
+
+.item-input .content .title {
+    line-height: 32px;
+    font-weight: bold;
+    padding: 0 8px;
+    max-width: 40vw;
+    flex: 1;
+}
+
+.item-input .content .input-container {
+    line-height: 30px;
+    padding: 0 8px;
+    flex: 3;
+}
+
+.item-input .content .input-container .input {
+    line-height: 30px;
+    font-size: var(--font-size-regular);
+}
